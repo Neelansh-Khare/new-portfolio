@@ -78,7 +78,7 @@ export const portfolioData: PortfolioData = {
       "Software Engineer specializing in backend systems, distributed infrastructure, and product engineering. Experienced in building production-grade automation systems, scalable APIs, and data pipelines.",
   },
   about: [
-    "I am a Software Engineer at Campfire (YC S23), where I work as a fullstack engineer on the core application team, specializing in product and distributed systems engineering. Previously, I built backend systems and distributed infrastructure at Polaris Wireless, and worked as a Software Engineer Co-op at the University of California, Irvine, where I developed automation systems and full-stack applications.",
+    "I am a Software Engineer at Campfire (YC S23), where I work as a fullstack engineer on the core application team, specializing in product and distributed systems engineering. Previously, I built backend systems and distributed infrastructure at Polaris Wireless, and worked as a Software Engineer (Co-op) at the University of California, Irvine, where I developed automation systems and full-stack applications.",
     "My technical expertise spans Python, Java, and C++, with a strong focus on building scalable APIs, data pipelines, and orchestration tooling. I have experience with technologies like Hadoop, Spark, Kafka, and Kubernetes in enterprise environments.",
     'I am also passionate about AI and Machine Learning. As an Undergraduate Researcher at the He Lab, I architected deep learning pipelines for scientific applications. I continue that work through independent research on retrieval-augmented generation, studying retrieval saturation at scale and reproducing the "Lost in the Middle" long-context effect. I enjoy working on projects that bridge the gap between complex infrastructure and intelligent systems.',
     "Outside of work, I am an open source contributor, most notably to Letta, the open source framework for building stateful LLM agents.",
@@ -248,7 +248,7 @@ export const portfolioData: PortfolioData = {
       image: "/images/projects/openclawtrading.webp",
     },
     {
-      title: "Health",
+      title: "Fulcrum",
       tech: "React Native, Expo, TypeScript, SQLite, Vitest",
       description: [
         "Local-first iOS/Android app combining a training log and nutrition diary to surface insights that need both, like strength on a cut or the energy cost of training.",
