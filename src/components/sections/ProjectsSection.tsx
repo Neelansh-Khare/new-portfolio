@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { portfolioData } from "@/data/portfolio"
 
 export function ProjectsSection() {
@@ -10,6 +11,13 @@ export function ProjectsSection() {
         <div className="grid gap-8 md:grid-cols-2">
           {portfolioData.projects.map((project, index) => (
             <div key={index} className="border border-border/50 rounded-lg p-6 hover:shadow-lg transition-shadow bg-card/10 backdrop-blur-md pointer-events-auto">
+              {project.image && (
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt ?? `${project.title} screenshot`}
+                  className="w-full h-44 object-cover object-top rounded-md border border-border/50 mb-4"
+                />
+              )}
               {project.link ? (
                 <a
                   href={project.link}

@@ -1,3 +1,7 @@
+import type { StaticImageData } from "next/image";
+import compilerTinyCfg from "../../public/images/projects/compiler-tiny.png";
+import quorumOverview from "../../public/images/projects/quorum-overview.png";
+
 export interface Experience {
   title: string;
   company: string;
@@ -10,6 +14,8 @@ export interface Project {
   tech: string;
   description: string[];
   link?: string;
+  image?: StaticImageData;
+  imageAlt?: string;
 }
 
 export interface SkillCategory {
@@ -64,9 +70,10 @@ export const portfolioData: PortfolioData = {
       "Software Engineer specializing in backend systems, distributed infrastructure, and product engineering. Experienced in building production-grade automation systems, scalable APIs, and data pipelines.",
   },
   about: [
-    "I am a Software Engineer at Campfire (YC S23), where I work as a fullstack engineer on the core application team, specializing in product and distributed systems engineering. Previously, I built backend systems and distributed infrastructure at Polaris Wireless, and worked as a Software Engineer Co-op at the University of California, Irvine, where I developed automation systems and full-stack applications.",
+    "I am a Software Engineer at Campfire (YC S23), where I work as a fullstack engineer on the core application team, specializing in product and distributed systems engineering. Previously, I built backend systems and distributed infrastructure at Polaris Wireless, and worked as a Software Engineer (Co-op) at the University of California, Irvine, where I developed automation systems and full-stack applications.",
     "My technical expertise spans Python, Java, and C++, with a strong focus on building scalable APIs, data pipelines, and orchestration tooling. I have experience with technologies like Hadoop, Spark, Kafka, and Kubernetes in enterprise environments.",
     "I am also passionate about AI and Machine Learning. As an Undergraduate Researcher at the He Lab, I architected deep learning pipelines for scientific applications. I enjoy working on projects that bridge the gap between complex infrastructure and intelligent systems.",
+    "I contribute to open source, with pull requests to PyTorch and Ray, and I volunteer with SF Civic Tech on SafeHome (datasci-earthquake), where I have shipped ETL parallelization, shared test utilities, and error handling for its hazard-lookup backend.",
     "Beyond coding, I am an active community leader, having served as President of the Indian Subcontinental Club and contributed to organizations like ICSSC and Legacy Robotics.",
   ],
   education: [
@@ -164,50 +171,121 @@ export const portfolioData: PortfolioData = {
   ],
   projects: [
     {
-      title: "Auto Budget",
-      tech: "TypeScript, React, Node.js, LLMs",
+      title: "Harbor",
+      tech: "Next.js, React, TypeScript, PostgreSQL, Prisma, Plaid, LLMs",
       description: [
-        "Automated personal finance tool that syncs transactions and categorizes them using LLMs.",
-        "Implemented secure integration with banking APIs and Google Sheets for real-time tracking.",
-        "Built a responsive dashboard to visualize spending habits and budget goals.",
+        "Personal finance app (formerly Auto Budget) that syncs bank transactions via Plaid and imports CSVs or statement PDFs.",
+        "Categorizes spending with rules or optional LLMs (OpenRouter, Gemini, or local Ollama).",
+        "Presents budget, transaction, subscription, transfer, and net-worth views, tested with Vitest and Playwright.",
       ],
       link: "https://github.com/Neelansh-Khare/auto-budget",
     },
     {
-      title: "JobSearchAI",
-      tech: "Python, AI Agents",
+      title: "Prism",
+      tech: "Python, FastAPI, Next.js, TypeScript, PostgreSQL",
       description: [
-        "AI-powered job search assistant that automates job discovery and application processes.",
-        "Utilizes advanced scraping and filtering to find relevant job postings based on user criteria.",
+        "Job search workspace (formerly JobSearchAI) to discover roles, tailor resumes, and track applications in one place.",
+        "Multi-source job discovery, a drag-and-drop Kanban tracker, and AI resume tailoring with LaTeX PDF generation.",
+        "Automated outreach email drafting, contact finding, and referral tracking behind JWT-based multi-tenant accounts.",
       ],
       link: "https://github.com/Neelansh-Khare/JobSearchAI",
     },
     {
-      title: "Academia Hub",
-      tech: "React, Supabase, AI Services",
+      title: "Lattice",
+      tech: "React, TypeScript, Vite, Supabase, AI Services",
       description: [
-        "Comprehensive academic networking platform connecting students, researchers, and institutions.",
-        "Features include project collaboration tools, profile management, and AI-driven match recommendations.",
+        "Professional network for research collaboration and discovery (formerly Academia Hub).",
+        "AI lab assistant surfaces explainable match scores, drafts cold outreach emails, and ranks grant leads from Grants.gov.",
+        "Lab postings, applications with CV uploads, ORCID and Semantic Scholar publication sync, and department analytics.",
       ],
       link: "https://github.com/Neelansh-Khare/academia-hub",
     },
     {
-      title: "Trading Script (Bard & Schwab)",
-      tech: "Python, REST APIs",
+      title: "Quorum",
+      tech: "Python, FastAPI, Next.js, SQLite, Gemini, Ollama",
       description: [
-        "Engineered an automated trading system utilizing Bard AI for market analysis and Schwab APIs for execution.",
-        "Implemented risk management algorithms with stop-loss mechanisms and real-time market monitoring.",
+        "Personal control plane where a multi-agent AI council (Skeptic, Optimizer, Privacy) deliberates and you cast the deciding vote.",
+        "Eight connectors (Gmail, Google Calendar, Notion, Obsidian, Slack, Linear, GitHub, Todoist) feed a SQLite-backed LifeGraph used for graph-augmented retrieval.",
+        "Approval-gated writes with source provenance, per-operation audit, and rollback; runs fully local on Ollama.",
+      ],
+      link: "https://github.com/Neelansh-Khare/life-os",
+      image: quorumOverview,
+      imageAlt: "Quorum overview screen showing connectors and recent audited activity",
+    },
+    {
+      title: "Fulcrum",
+      tech: "React Native, Expo, TypeScript, SQLite",
+      description: [
+        "Local-first iOS and Android app (formerly Health) combining a training log and a nutrition diary, with SQLite as the source of truth.",
+        "Kalman-filter energy model estimates trend weight and adaptive expenditure with uncertainty from intake and weigh-ins.",
+        "USDA food ingestion pipeline builds a versioned full-text-search food database.",
+      ],
+      link: "https://github.com/Neelansh-Khare/personal-health-app",
+    },
+    {
+      title: "Agentic DGG Conversion",
+      tech: "Python, Multi-Agent LLMs, Chroma, Ollama",
+      description: [
+        "Proof of concept converting Dynamical Graph Grammar descriptions between mathematical formalisms and computational formats such as FoxFlow.",
+        "Multi-agent pipeline with retrieval over research papers, a typed intermediate representation, and deterministic emission with validation and repair.",
+      ],
+      link: "https://github.com/Neelansh-Khare/agentic-dgg-conversion",
+    },
+    {
+      title: "Concept-Guided RAG",
+      tech: "Python, Information Retrieval, BM25, Embeddings",
+      description: [
+        "Reproducible retrieval evaluation of whether explicitly extracted concepts add a ranking signal beyond content similarity.",
+        "Compares BM25, dense, multi-query, HyDE, concept-only, and content-concept fusion, with an oracle upper bound and paired significance tests.",
+      ],
+      link: "https://github.com/Neelansh-Khare/concept-rag",
+    },
+    {
+      title: "Career OS",
+      tech: "Python, FastAPI, React, SpoonOS, ElevenLabs",
+      description: [
+        "Hackathon project: AI-powered career discovery platform where six specialized agents analyze a user's profile.",
+        "Voice onboarding interview, dynamic career matching, and gamified roadmaps with XP, levels, and streaks.",
+      ],
+      link: "https://github.com/Neelansh-Khare/career-compass-hackathon",
+    },
+    {
+      title: "Nanoparticle Motion Prediction (He Lab)",
+      tech: "Python, Jupyter, Deep Learning",
+      description: [
+        "Research notebooks from my work at the He Lab, UC Irvine, on microscopic image analysis of nanoparticles.",
+        "Covers image loading, drift correction, dataset preparation, model training, inference, and particle area measurement.",
+      ],
+      link: "https://github.com/Neelansh-Khare/research-scripts-particle-prediction",
+    },
+    {
+      title: "AI File Organizer",
+      tech: "Python, sentence-transformers, scikit-learn",
+      description: [
+        "Clusters documents (PDF, DOCX, PPTX, TXT) by semantic similarity using sentence embeddings and sorts them into folders.",
+        "Ships with a GUI, a command-line interface, and cluster visualizations.",
+      ],
+      link: "https://github.com/Neelansh-Khare/AI-File-Organizer",
+    },
+    {
+      title: "Schwab-AI Portfolio Manager",
+      tech: "Python, Schwab API, LLMs",
+      description: [
+        "Connects to a Charles Schwab account via schwab-py and uses LLMs (OpenAI, Claude, Gemini) to analyze holdings, news, and market data.",
+        "Executes trades through a risk-averse strategy with a customizable risk profile, detailed logging, and performance reports.",
       ],
       link: "https://github.com/Neelansh-Khare/tradingScriptBardSchwab",
     },
     {
       title: "Compiler and Interpreter",
-      tech: "Python",
+      tech: "Python, Graphviz",
       description: [
-        "Created full compiler/interpreter for Tiny language including lexer, parser, and semantic analyzer.",
-        "Implemented raw source processing to executable code with error handling.",
+        "Created a compiler/interpreter for the Tiny language including lexer, parser, and an SSA-form intermediate representation.",
+        "Emits a control-flow graph of basic blocks with phi nodes, rendered with Graphviz.",
       ],
-      link: "https://github.com/Neelansh-Khare",
+      link: "https://github.com/Neelansh-Khare/compiler-tiny",
+      image: compilerTinyCfg,
+      imageAlt: "Control-flow graph of SSA basic blocks generated by the Tiny compiler",
     },
     {
       title: "Search Engine",
@@ -216,14 +294,14 @@ export const portfolioData: PortfolioData = {
         "Implemented indexing, ranking, and query processing for large text corpora with sub-second response.",
         "Optimized for high performance retrieval on custom datasets.",
       ],
-      link: "https://github.com/Neelansh-Khare",
+      link: "https://github.com/Neelansh-Khare/SearchEngine",
     },
     {
       title: "Fablix",
-      tech: "Java, Servlets, MySQL, AWS",
+      tech: "Java, Servlets, JSP, MySQL/PostgreSQL, AWS",
       description: [
-        "Full-stack e-commerce web application for browsing and purchasing movies.",
-        "Features robust search functionality, user authentication, and shopping cart management.",
+        "Full-stack e-commerce web application for browsing and purchasing movies, with TMDB posters and trailers.",
+        "Features search and filtering, BCrypt authentication with reCAPTCHA, a server-side shopping cart, and an admin panel.",
       ],
       link: "https://github.com/Neelansh-Khare/Fablix",
     },
@@ -280,6 +358,9 @@ export const portfolioData: PortfolioData = {
         "Google Developer Student Club",
         "ACM",
         "Letta Open Source Contributor",
+        "PyTorch Open Source Contributor",
+        "Ray Open Source Contributor",
+        "SF Civic Tech (SafeHome)",
         "MLCollective",
         "Nvidia Developer Program",
         "Guitarist",
