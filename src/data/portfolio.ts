@@ -131,7 +131,13 @@ export const portfolioData: PortfolioData = {
       title: "Software Engineer",
       company: "Campfire (YC S23)",
       period: "June 2026 - Present",
-      description: ["Fullstack Engineer on the core application team."],
+      description: [
+        "Led Cash Application, a core accounting workflow matching bank deposits to invoices, with split/merge approvals, multi-currency support, and Ramp transaction sync (Python, Django, TypeScript).",
+        "Migrated global search from Postgres to OpenSearch, cutting latency 50%; retired the legacy read path (2.3K+ lines) and dropped 70+ unused indexes.",
+        "Optimized customer data migrations by eliminating millions of redundant ledger validations and chunking bulk copies, enabling reliable onboarding for large customers.",
+        "Built CSV upload undo with ledger safeguards and enforced entity-level access control across AR flows.",
+        "Shipped features end to end across the stack, alongside a steady stream of bug fixes including critical P0 production issues.",
+      ],
     },
     {
       title: "Software Engineer",
