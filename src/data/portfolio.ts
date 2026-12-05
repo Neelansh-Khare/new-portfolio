@@ -132,11 +132,13 @@ export const portfolioData: PortfolioData = {
       company: "Campfire (YC S23)",
       period: "June 2026 - Present",
       description: [
-        "Led Cash Application, a core accounting workflow matching bank deposits to invoices, with split/merge approvals, multi-currency support, and Ramp transaction sync (Python, Django, TypeScript).",
-        "Migrated global search from Postgres to OpenSearch, cutting latency 50%; retired the legacy read path (2.3K+ lines) and dropped 70+ unused indexes.",
-        "Optimized customer data migrations by eliminating millions of redundant ledger validations and chunking bulk copies, enabling reliable onboarding for large customers.",
-        "Built CSV upload undo with ledger safeguards and enforced entity-level access control across AR flows.",
-        "Shipped features end to end across the stack, alongside a steady stream of bug fixes including critical P0 production issues.",
+        "Led Cash Application, a core accounting workflow matching bank deposits to invoices, with split/merge approvals, multi-currency and FX handling, and Plaid/Brex/Ramp transaction sync (Python, Django, TypeScript).",
+        "Migrated global search from Postgres to OpenSearch and retired the legacy read path (2.3K+ lines); dropped 70+ unused indexes, speeding bulk inserts up to 50% on the largest tables.",
+        "Made search index reconciliation faster and more reliable with point-in-time paging, staggered dispatch, and post-commit indexing.",
+        "Optimized customer data migrations by eliminating millions of redundant ledger validations, chunking bulk copies, and switching foreign-key remapping to keyed lookups, enabling reliable onboarding for large customers.",
+        "Built CSV upload undo with ledger safeguards against posted entries and closed periods, and enforced entity-level access control across AR flows.",
+        "Caught a production latency regression caused by a webhook retry loop, coordinating with a partner team and integrations to shut it down before it became an outage.",
+        "Built automated triage routines against Sentry to self-heal recurring errors, and traced a misconfigured staging reporter consuming 30% of the org's error quota.",
       ],
     },
     {
