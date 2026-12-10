@@ -82,6 +82,7 @@ export const portfolioData: PortfolioData = {
     "My technical expertise spans Python, Java, and C++, with a strong focus on building scalable APIs, data pipelines, and orchestration tooling. I have experience with technologies like Hadoop, Spark, Kafka, and Kubernetes in enterprise environments.",
     'I am also passionate about AI and Machine Learning. As an Undergraduate Researcher at the He Lab, I architected deep learning pipelines for scientific applications. I continue that work through independent research on retrieval-augmented generation, studying retrieval saturation at scale and reproducing the "Lost in the Middle" long-context effect. I enjoy working on projects that bridge the gap between complex infrastructure and intelligent systems.',
     "Outside of work, I am an open source contributor, most notably to Letta, the open source framework for building stateful LLM agents.",
+    "I contribute to open source, with pull requests to PyTorch and Ray, and I volunteer with SF Civic Tech on SafeHome (datasci-earthquake), where I have shipped ETL parallelization, shared test utilities, and error handling for its hazard-lookup backend.",
     "Beyond coding, I am an active community leader, having served as President of the Indian Subcontinental Club and contributed to organizations like ICSSC and Legacy Robotics.",
   ],
   education: [
