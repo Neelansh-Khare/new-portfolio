@@ -279,8 +279,8 @@ export const portfolioData: PortfolioData = {
       title: "Agentic DGG Conversion",
       tech: "Python, Pydantic, ChromaDB, LLM agents",
       description: [
-        "Proof-of-concept multi-agent pipeline converting Dynamical Graph Grammar models between research math (LaTeX + graph diagrams) and the FoxFlow simulation DSL.",
-        "Agents are grounded with per-agent RAG over research papers; a typed Pydantic model is the hub representation, with deterministic FoxFlow emission and validation.",
+        "Proof-of-concept multi-agent pipeline converting Dynamical Graph Grammar models between Mathematica (Plenum) notebooks, research math (LaTeX + graph diagrams), the FoxFlow simulation DSL and the DGGML C++ library.",
+        "A typed Pydantic model is the hub, with per-agent RAG over research papers. Deterministic emitters are checked against each target's real tooling: all 18 grammars imported from the research group's notebooks parse with FoxFlow's current parser, and emitted DGGML compiles against its headers.",
       ],
       image: "/images/projects/agentic-dgg-conversion.webp",
     },
@@ -348,14 +348,14 @@ export const portfolioData: PortfolioData = {
       title: "Retrieval Saturation in Retrieval-Augmented Generation",
       tech: "Python, sentence-transformers, FAISS, SciQ, MS MARCO",
       summary:
-        'Studies how a RAG retriever quietly loses its ability to separate the right document from near-neighbors as the corpus grows, and proposes score margin, score entropy, and rank-overlap metrics as early warnings. On unique SciQ + MS MARCO corpora from 11.7k to 94k documents, Recall@5 and top-1 score margin both decline with scale, while redundant toy corpora show misleading "false stability."',
+        "Studies how a dense retriever loses the ability to rank the right document first as its corpus grows. In two pre-registered evaluations of 3,000 SciQ questions over corpora of 11.7k to 94k documents, Recall@5 fell from 0.78 to 0.71 and no question improved. The top-1 score margin, measured before the corpus grew, predicted which questions would fail (held-out AUROC 0.75), though the relevant document's own rank predicted it better wherever labels exist. In-domain distractors drove the decline far more than out-of-domain ones, and a larger encoder softened it only when it was retrieval-tuned.",
       image: "/images/projects/rag-research.webp",
     },
     {
       title: "Lost in the Middle: Reproduction and Redundancy Analysis",
-      tech: "Python, Ollama, Llama 3.2, OpenAI / Hugging Face adapters",
+      tech: "Python, Ollama, Llama 3.2, Qwen 2.5, OpenAI / Hugging Face adapters",
       summary:
-        'A lightweight, reproducible harness for the "Lost in the Middle" finding (Liu et al., TACL 2024) that long-context models underuse evidence placed mid-context. Includes pluggable model backends (heuristic, Ollama, OpenAI, Hugging Face), a position-bucketed synthetic dataset, and extensions for distractor noise, semantic distractors, context-length sweeps, and redundancy rescue, with a Llama 3.2 3B pilot run locally.',
+        'A reproducible harness for the "Lost in the Middle" finding (Liu et al., TACL 2024) that long-context models underuse evidence placed mid-context. Includes pluggable model backends (heuristic, Ollama, OpenAI, Hugging Face), versioned synthetic datasets, and extensions for distractor noise, semantic distractors, context-length sweeps and redundancy. An audit found the generated semantic distractors leaked the gold answer in 193 of 200 rows; that is fixed, disclosed and covered by tests. The main result is a pre-registered, paired sweep (200 context-dependent retrieval items, five evidence positions, four context depths) on Llama 3.2 3B and Qwen 2.5 7B, run locally: position bias was undetectable at 10 passages (~300 tokens) and grew steadily with context, reaching an 11–12 point gap between best and worst positions at 300 passages (~7k tokens) in both models. Controls that remove the evidence scored 0/200 throughout, so every correct answer required reading the context. The shape depended on the model: Qwen showed the classic "lost in the middle" U, while Llama\'s weak spot sat late in the context and moved with depth.',
       image: "/images/projects/reproduction-research.webp",
     },
   ],

@@ -69,6 +69,7 @@ export const blogData: BlogPost[] = [
       "A subtlety I didn't appreciate at the time: my examples only have four unique distractors, so filling ten slots means repeating them. The context gets longer, but not as much more varied as it looks. I later had to rewrite my claims about context length because of this.",
       "## Reflection",
       "Experiment design has become the hardest part of this research. Writing the code is fast; making sure the experiment can actually distinguish the hypotheses is slow.",
+      "(Note, December 2026: 'unique' here means distinct document IDs; some texts repeat.)",
     ],
   },
   {
@@ -88,6 +89,7 @@ export const blogData: BlogPost[] = [
       "I consolidated the baseline, redundancy and noise-shift runs into the experiment log with per-bucket tables. I marked those experiments 'completed' in the README. In hindsight, 'completed' meant the runs finished, not that the scientific question was answered, and I've become more careful with that word since.",
       "## Reflection",
       "Alignment between queries and corpus is a precondition for any recall number to mean anything. It sounds obvious written down, but it's easy to miss when the pipeline happily returns results either way.",
+      "(Note, December 2026: 'unique' here means distinct document IDs; some texts repeat.)",
     ],
   },
   {
@@ -207,11 +209,12 @@ export const blogData: BlogPost[] = [
     content: [
       "This week I finally started building the piece the reproduction study has been missing: support for real language models.",
       "## Lost in the Middle",
-      "I added model adapters for an OpenAI chat model and a Hugging Face Llama 3.2 1B Instruct checkpoint, alongside the existing heuristic. I also built a harder dataset where the distractors share the question's topic, so the model has to find the right passage among plausible-looking ones rather than obviously irrelevant filler.",
+      "I added model adapters for an OpenAI chat model and a Hugging Face Llama 3.2 1B Instruct checkpoint, alongside the existing heuristic. I also built a dataset where the distractors share the question's topic, meant to make the model find the right passage among plausible-looking ones rather than obviously irrelevant filler.",
       "I wrote a sweep script that varies the number of distractors from 4 to 19 to study context length properly, and made per-bucket metrics compute automatically for every run.",
       "None of the new adapters have produced results yet. The README says so explicitly, and I'd rather keep an honest 'pending' than fill the space with expectations.",
       "## Reflection",
       "Infrastructure for the real experiment turned out to be the easy part. The harder part, which I underestimated, was getting myself to actually run it instead of polishing everything around it.",
+      "(Correction, December 2026: this post originally called the topic-matched dataset harder. Its generator put the gold answer inside passages labelled as distractors in 193 of 200 rows, so it was not harder in the way I described. The leak is now fixed, disclosed and covered by tests.)",
     ],
   },
   {
@@ -231,6 +234,7 @@ export const blogData: BlogPost[] = [
       "I revised the paper with an explicit section on its limitations: eight examples per run can't support significance testing, every per-bucket score is binary, and any citation of these results needs to say they come from a heuristic. I also wrote a checklist a reviewer can follow to verify each claim, and removed a reference that didn't hold up.",
       "## Agentic DGG conversion",
       "I added an Ollama client with the same interface as the original LLM client, plus a provider switch. Being able to run everything locally means I can iterate without depending on an institutional API key.",
+      "(Note, December 2026: 'unique' here means distinct document IDs; some texts repeat.)",
     ],
   },
   {
@@ -248,6 +252,7 @@ export const blogData: BlogPost[] = [
       "I corrected the author list of the most-cited reference in the paper, Liu et al.'s 'Lost in the Middle.' It had been wrong for about two months. It was a two-line fix, but an embarrassing one, and it's why I now treat bibliography checks as a required step rather than a nice-to-have.",
       "## RAG saturation",
       "I ran the largest corpus so far: 94,005 unique documents, short of the 100k I'd planned. Along the way I found that the directory labeled as the 100k run actually contained a re-run of the 30k experiment, caused by an output-path mix-up. I also fixed a plotting bug that was double-counting rows. At 94k, Recall@5 dropped to 0.710 and the margin shrank further. Those numbers would change once more after a clean re-run later in the month.",
+      "(Note, December 2026: 'unique' here means distinct document IDs; some texts repeat.)",
     ],
   },
   {
@@ -305,6 +310,7 @@ export const blogData: BlogPost[] = [
       "I reinstalled the pinned environment, regenerated the corpora, and ran all configurations back to back. The clean numbers: Recall@5 goes 0.745, 0.735, 0.695 at 11.7k, 30k and 94k documents, and the top-1 score margin shrinks from 0.093 to 0.087 to 0.079. The margin contraction is about 15%, not the 34% I had reported earlier from mismatched runs. The paper now includes a footnote explaining the correction.",
       "## Reflection",
       "Neither result is as dramatic as I hoped, and both are more trustworthy than anything I had in May.",
+      "(Correction, December 2026: this pilot says less than I thought. Its questions could be answered without reading the context, and some of the hand-written items carried the answer inside a distractor. A pre-registered, paired sweep later replaced it.)",
     ],
   },
   {
@@ -399,6 +405,7 @@ export const blogData: BlogPost[] = [
       "Before touching real data I built the whole evaluation harness: BM25, dense, multi-query, HyDE, concept-only and fused retrievers, an oracle-concept upper bound, paired significance tests with multiple-comparison correction, and a log of design decisions. By the end of the week it also had a shuffled-concept negative control and a keyword-based concept baseline. Building the controls first, before I knew what the results would be, was a direct lesson from the other two projects.",
       "## RAG saturation and Lost in the Middle",
       "Both papers got tighter claims. The RAG paper now says its diagnostics anticipate drops in Recall@k, not in end-to-end answer quality, which I never measured on unique corpora, and it gained an explicit list of what it does not claim. The reproduction paper's own self-assessment now reads 'not yet publish-ready', and an earlier draft is clearly marked as superseded.",
+      "(Note, December 2026: 'unique' here means distinct document IDs; some texts repeat.)",
     ],
   },
   {
@@ -406,7 +413,7 @@ export const blogData: BlogPost[] = [
     title: "A Concept Channel That Scored Zero, and a Report That Said Otherwise",
     date: "2026-09-20",
     description:
-      "First real-data results for concept-guided retrieval, FoxFlow output that finally parses, and two papers prepared for a public release.",
+      "First real-data results for concept-guided retrieval, FoxFlow output trimmed to what the parser accepts, and two papers prepared for a public release.",
     tags: ["Concept-Guided RAG", "DGG Conversion", "Lost in the Middle", "RAG Saturation"],
     content: [
       "This week every project hit a release or results milestone, and one of them taught me to distrust my own report generator.",
@@ -415,11 +422,12 @@ export const blogData: BlogPost[] = [
       "The concept channel scored essentially zero. So did the oracle and the shuffled control, which tells me the mock concepts carry no concept-specific signal at all; a simple keyword baseline scored 0.303. The validation split picked a fusion weight of 1.0, which means the fused retriever was just dense retrieval.",
       "My report generator still printed a tentative positive outcome, and described the content and concept scores as weakly correlated when their correlation was -0.96. Both came from thresholds that didn't account for sign or context. The concept question is still unanswered, and the next step is real LLM concept extraction plus a fix to the interpretation logic.",
       "## Agentic DGG conversion",
-      "The emitter now outputs only the sections the current FoxFlow parser accepts (types, parameters and rules), with the rest behind an opt-in flag. With that change, all six golden cases parse against FoxFlow v0.3, edge syntax included. I emit less in order to emit something valid. The test suite is at 102 tests.",
+      "The emitter now outputs only the sections the current FoxFlow parser accepts (types, parameters and rules), with the rest behind an opt-in flag. I emit less in order to emit something valid. The test suite is at 102 tests.",
       "## Lost in the Middle",
       "I prepared the public-facing documentation: a scope statement saying plainly that the heuristic U-curve is there by design and that the real-model evidence is an eight-example pilot, plus a license, a citation file and a docs index. I also fixed a script that wrote every Ollama variant to the same directory, so each run silently overwrote the last. After the formatting fixes, I re-ran the four pilots and the aggregate scores matched July's exactly.",
       "## RAG saturation",
       "I wrote a reviewer-risk memo of the paper's weaknesses: the entropy diagnostic is flat everywhere, there are only three corpus sizes with one run each, corpus size is confounded with composition, 'collapse' overstates a five-point recall drop, and my phrasing perturbations are close to null. All 69 tests pass and all 15 citations resolve.",
+      "(Correction, December 2026: this post originally said all six golden cases parsed against FoxFlow v0.3. They did not yet. An empty parameter block I emitted made every file unparseable; I found and fixed it on October 16, and all six have parsed since.)",
     ],
   },
   {
@@ -451,14 +459,20 @@ export const blogData: BlogPost[] = [
       "The retrieval saturation paper got its release surface this week: a citation file, a data availability statement, and a scope section in the README stating that every result uses a deterministic reader and makes no claim about end-to-end RAG quality. I also cleaned the internal working notes out of the public tree.",
       "It's a good moment to look back on six months across four projects.",
       "## What the evidence actually says",
-      "On retrieval saturation: as unique corpora grow from 11.7k to 94k documents, Recall@5 falls from 0.745 to 0.695 and the top-1 score margin shrinks by about 15%. Redundant toy corpora hide this completely, looking perfectly stable while their score distributions have collapsed. On Lost in the Middle, I have a clean, tested harness and a pilot where a small model mostly didn't show the effect. On concept-guided RAG, the harness is built and the real experiment is queued. On DGG conversion, all six golden models produce FoxFlow that parses, and the agents have completed a real conversion, though not reliably yet.",
+      "On retrieval saturation: as the SciQ + MS MARCO corpus grows from 11.7k to 94k documents, Recall@5 falls from 0.745 to 0.695 and the top-1 score margin shrinks by about 15%. That was on 100 questions and not statistically significant; a later pre-registered run on 3,000 questions confirmed the decline (0.78 → 0.71). Redundant toy corpora hide it: their diagnostics are stuck at degenerate values while accuracy stays perfect.",
+      "On Lost in the Middle, I have a clean, tested harness and a pilot where a small model mostly didn't show the effect.",
+      "On concept-guided RAG, the full extraction run finished: concepts alone scored 0.04 nDCG@10 on SciFact against 0.63 for plain dense retrieval, and adding them to text didn't help. Reading the outputs showed why: the model copied the prompt's own example concept into a large share of documents. A rewritten prompt that asks for specific terms quoted from the text raised concept-only ranking from 0.19 to 0.80 nDCG@10 on a held-out test pool of hard candidates, about level with text on the same pool. Over the full corpus concepts still trail text, and combining them adds little. Bigger extraction models added little too; the open problem is capturing what a claim says about its entities, not just which entities it names.",
+      "On DGG conversion, the deterministic emitter produces FoxFlow for all six golden models, and the agents have completed a real conversion, though not reliably yet.",
       "## What I learned",
       "Design the experiment so it can fail. My biggest early 'results' couldn't have come out any other way: duplicated corpora, a heuristic that ignored the middle by construction, and a redundancy fix that couldn't miss.",
       "Write claims after the data, not before. Several numbers I drafted in May never survived contact with the actual runs. The most valuable documents I wrote this year were the audits that walked them back.",
       "Treat metrics, defaults and outputs like production code. A changed formula, a resampling default and an output-path mix-up each moved published numbers more than any modeling choice did.",
       "Use AI tools, and verify everything they produce. Coding and writing assistants made me much faster, and they also confidently produced wrong citations and over-claimed results. Verification is now part of my process, not an afterthought.",
       "## What's next",
-      "Run real LLM concept extraction on SciFact, evaluate neural models on the full 200-example position dataset, decide on venues for both papers, and keep pushing the DGG agents toward reliable round-trip conversion.",
+      "Evaluate neural models on the full 200-example position dataset, decide on venues for both papers, and keep pushing the DGG agents toward reliable round-trip conversion.",
+      "(Correction, December 2026: the corpora have distinct IDs, not unique texts, and 'collapsed' overstated a flat entropy metric that I've since withdrawn.)",
+      "(Correction, December 2026: this post originally said the real concept-extraction run was queued and listed it as a next step. It finished on October 5, the day after this post, with a negative result; the concept-guided RAG paragraph above now reports it and the prompt rewrite that followed.)",
+      "(Correction, December 2026: this originally said all six parse; they did not until a fix on October 16.)",
     ],
   },
   {
@@ -466,13 +480,14 @@ export const blogData: BlogPost[] = [
     title: "The 'U-Shape' Reality & Query Stability",
     date: "2026-03-29",
     description:
-      "Reproducing the 'Lost in the Middle' U-shaped performance curve and probing query stability in retrieval systems.",
+      "Getting a 'Lost in the Middle' U-shaped curve out of my harness and probing query stability in retrieval systems.",
     tags: ["RAG Saturation", "Lost in the Middle"],
     content: [
-      "This week felt like the moment the two separate threads of my research finally started to pull together into a single, cohesive story. The big 'Aha!' moment came when I successfully reproduced the 'Lost in the Middle' U-shaped performance curve in my position-controlled study.",
+      "This week felt like the moment the two separate threads of my research finally started to pull together into a single, cohesive story. The big 'Aha!' moment came when my position-controlled harness produced the 'Lost in the Middle' U-shaped performance curve.",
       "It's one thing to read about models failing to utilize information in the middle of a long context; it's another thing entirely to see a heuristic model hit 100% accuracy at the edges and a flat 0% in the center. It's a stark reminder that in the world of LLMs, context isn't just about capacity—it's about attention and positioning.",
       "Meanwhile, on the RAG saturation front, I've been obsessing over query stability. I built a QueryPhrasingShiftGenerator to see how fragile our retrieval systems actually are. It turns out that small, semantic shifts in how we ask a question can lead to wildly different retrieval results. If our retrieval is unstable, our downstream generation is built on sand.",
       "What I'm learning is that these two problems—retrieval saturation and position sensitivity—are actually two sides of the same coin. As we scale up the number of retrieved passages, we're essentially forcing more and more critical evidence into that 'dead zone' in the middle of the prompt. We're not just fighting for better retrieval; we're fighting for model attention.",
+      "(Correction, December 2026: this post originally said I had successfully reproduced the U-shaped curve. The curve came from a heuristic model that only reads the first and last passages by design, so it tested the pipeline, not the effect. The real-model result came later, from a pre-registered sweep on Llama 3.2 3B and Qwen 2.5 7B.)",
     ],
   },
   {
